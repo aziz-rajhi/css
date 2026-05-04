@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Johnson — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── TOKENS ─────────────────────────────────────────── */
+      :root {
+        --ink: #0d0d0d;
+        --ink-soft: #1a1a1a;
+        --cream: #f0ead6;
+        --cream-dim: #b8b09a;
+        --amber: #e8a020;
+        --amber-dim: #c47e10;
+        --line: rgba(240, 234, 214, 0.12);
+
+        --ff-display: "DM Serif Display", Georgia, serif;
+        --ff-body: "DM Mono", "Courier New", monospace;
+
+        --max: 860px;
+        --pad: clamp(1.5rem, 5vw, 4rem);
+      }
+
+      /* ── RESET ───────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--ink);
+        color: var(--cream);
+        font-family: var(--ff-body);
+        font-size: clamp(0.82rem, 1.5vw, 0.92rem);
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── SCROLLBAR ───────────────────────────────────────── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--ink);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--amber);
+        border-radius: 3px;
+      }
+
+      /* ── SELECTION ───────────────────────────────────────── */
+      ::selection {
+        background: var(--amber);
+        color: var(--ink);
+      }
+
+      /* ── TYPOGRAPHY ──────────────────────────────────────── */
+      h1,
+      h2,
+      h3 {
+        font-family: var(--ff-display);
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--cream);
+      }
+      h1 {
+        font-size: clamp(2.4rem, 7vw, 4.5rem);
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+      }
+      h3 {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        color: var(--amber);
+      }
+
+      p {
+        color: var(--cream-dim);
+        max-width: 60ch;
+      }
+
+      a {
+        color: var(--amber);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color 0.2s,
+          opacity 0.2s;
+      }
+      a:hover {
+        border-color: var(--amber);
+        opacity: 0.85;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.4em;
+      }
+      li {
+        color: var(--cream-dim);
+        margin-bottom: 0.3em;
+      }
+      li strong {
+        color: var(--cream);
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 0;
+      }
+
+      /* ── LAYOUT WRAPPER ──────────────────────────────────── */
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 var(--pad);
+      }
+
+      /* ── NAVBAR ──────────────────────────────────────────── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(13, 13, 13, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      header nav {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 var(--pad);
+      }
+      header nav ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: clamp(1rem, 3vw, 2.5rem);
+        align-items: center;
+        height: 56px;
+      }
+      header nav li {
+        margin: 0;
+      }
+      header nav a {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--cream-dim);
+        border: none;
+        transition: color 0.2s;
+      }
+      header nav a:hover {
+        color: var(--amber);
+      }
+
+      /* ── SECTIONS ────────────────────────────────────────── */
+      section {
+        padding: clamp(4rem, 10vw, 7rem) var(--pad);
+        max-width: var(--max);
+        margin: 0 auto;
+      }
+
+      section > * + * {
+        margin-top: 1.6rem;
+      }
+
+      /* ── HERO ────────────────────────────────────────────── */
+      #home {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: clamp(5rem, 15vw, 10rem);
+      }
+
+      #home h1 em {
+        font-style: italic;
+        color: var(--amber);
+      }
+
+      .hero-sub {
+        font-size: clamp(0.85rem, 1.8vw, 1rem);
+        letter-spacing: 0.06em;
+        color: var(--cream-dim);
+        text-transform: uppercase;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.7em 1.8em;
+        font-family: var(--ff-body);
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: 1px solid var(--amber);
+        color: var(--amber);
+        transition:
+          background 0.2s,
+          color 0.2s;
+        border-bottom: 1px solid var(--amber) !important;
+      }
+      .btn:hover {
+        background: var(--amber);
+        color: var(--ink);
+        opacity: 1;
+      }
+      .btn-fill {
+        background: var(--amber);
+        color: var(--ink);
+      }
+      .btn-fill:hover {
+        background: var(--amber-dim);
+        border-color: var(--amber-dim);
+      }
+
+      /* ── SKILLS ──────────────────────────────────────────── */
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+      }
+      .skills-grid li {
+        background: var(--ink-soft);
+        border: 1px solid var(--line);
+        padding: 0.35em 0.9em;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: var(--cream);
+        margin: 0;
+        transition: border-color 0.2s;
+      }
+      .skills-grid li:hover {
+        border-color: var(--amber);
+      }
+
+      /* ── VIDEO / AUDIO ───────────────────────────────────── */
+      video,
+      audio {
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        border: 1px solid var(--line);
+        background: var(--ink-soft);
+      }
+      figcaption {
+        font-size: 0.75rem;
+        color: var(--cream-dim);
+        margin-top: 0.5rem;
+        font-style: italic;
+      }
+
+      /* ── TABLE ───────────────────────────────────────────── */
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+      caption {
+        text-align: left;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 0.8rem;
+      }
+      th {
+        text-align: left;
+        padding: 0.7em 1em;
+        border-bottom: 2px solid var(--amber);
+        color: var(--cream);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      td {
+        padding: 0.75em 1em;
+        border-bottom: 1px solid var(--line);
+        color: var(--cream-dim);
+        vertical-align: top;
+      }
+      tr:hover td {
+        background: var(--ink-soft);
+        color: var(--cream);
+      }
+
+      /* ── RESUME TIMELINE ─────────────────────────────────── */
+      .timeline {
+        list-style: none;
+        padding: 0;
+        border-left: 2px solid var(--line);
+        padding-left: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .timeline > li {
+        position: relative;
+        color: var(--cream);
+        margin: 0;
+      }
+      .timeline > li::before {
+        content: "";
+        position: absolute;
+        left: -1.95rem;
+        top: 0.45em;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--amber);
+      }
+      .timeline > li ul {
+        margin-top: 0.5rem;
+        list-style: disc;
+      }
+
+      /* ── CONTACT FORM ────────────────────────────────────── */
+      fieldset {
+        border: 1px solid var(--line);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      legend {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+        padding: 0 0.5rem;
+      }
+      label {
+        font-size: 0.78rem;
+        color: var(--cream-dim);
+        letter-spacing: 0.05em;
+        margin-top: 0.8rem;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      select,
+      textarea {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        background: var(--ink-soft);
+        border: 1px solid var(--line);
+        color: var(--cream);
+        font-family: var(--ff-body);
+        font-size: 0.85rem;
+        padding: 0.6em 0.8em;
+        margin-top: 0.3rem;
+        outline: none;
+        transition: border-color 0.2s;
+        -webkit-appearance: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--amber);
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #555;
+      }
+
+      select option {
+        background: var(--ink-soft);
+      }
+
+      input[type="range"] {
+        padding: 0;
+        border: none;
+        background: none;
+        accent-color: var(--amber);
+        width: 100%;
+        max-width: 320px;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"],
+      input[type="radio"] {
+        accent-color: var(--amber);
+        margin-right: 0.4em;
+      }
+
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .checkbox-group,
+      .radio-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.6rem;
+        margin-top: 0.4rem;
+      }
+      .checkbox-group label,
+      .radio-group label {
+        margin-top: 0;
+        color: var(--cream-dim);
+        cursor: pointer;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+
+      textarea {
+        max-width: 100%;
+        resize: vertical;
+      }
+
+      /* ── FOOTER ──────────────────────────────────────────── */
+      footer {
+        padding: 2.5rem var(--pad);
+        max-width: var(--max);
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      footer p {
+        max-width: none;
+        font-size: 0.75rem;
+        color: var(--cream-dim);
+      }
+      footer ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: 1.5rem;
+      }
+      footer ul li {
+        margin: 0;
+      }
+      footer ul a {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cream-dim);
+        border: none;
+      }
+      footer ul a:hover {
+        color: var(--amber);
+      }
+      small {
+        font-size: 0.72rem;
+        color: #555;
+      }
+
+      /* ── FADE-IN ANIMATION ───────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      #home h1 {
+        animation: fadeUp 0.7s ease both;
+      }
+      #home .hero-sub {
+        animation: fadeUp 0.7s 0.15s ease both;
+      }
+      #home .hero-cta {
+        animation: fadeUp 0.7s 0.3s ease both;
+      }
+
+      /* ── RESPONSIVE ──────────────────────────────────────── */
+      @media (max-width: 560px) {
+        header nav ul {
+          gap: 1rem;
+          overflow-x: auto;
+        }
+        th,
+        td {
+          padding: 0.6em 0.6em;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========== NAVBAR ========== -->
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ========== HOME / HERO ========== -->
+      <section id="home">
+        <p class="hero-sub">
+          Full-Stack Developer &amp; UI Designer · New York, NY
+        </p>
+        <h1>Hi, I'm <em>Alex</em><br />Johnson.</h1>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-fill">Get In Touch</a>
+          <a href="#work" class="btn">See My Work</a>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- ========== ABOUT ========== -->
+      <section id="about">
+        <h2>About Me</h2>
+        <article>
+          <p>
+            I'm a passionate web developer with 4 years of experience building
+            modern, accessible, and performant web applications. I love turning
+            complex problems into simple, beautiful interfaces.
+          </p>
+          <p>
+            When I'm not coding I enjoy photography, hiking, and contributing to
+            open-source projects.
+          </p>
+        </article>
+
+        <h3>Skills</h3>
+        <ul class="skills-grid">
+          <li>HTML5 &amp; CSS3</li>
+          <li>JavaScript (ES6+)</li>
+          <li>React &amp; Node.js</li>
+          <li>SQL &amp; MongoDB</li>
+          <li>Git &amp; GitHub</li>
+          <li>Responsive Design</li>
+        </ul>
+
+        <h3>Watch My Intro</h3>
+        <figure>
+          <video width="480" controls>
+            <source
+              src="https://www.w3schools.com/html/mov_bbb.mp4"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>A short introduction about me and my work.</figcaption>
+        </figure>
+
+        <h3>Background Music (optional)</h3>
+        <audio controls>
+          <source
+            src="https://www.w3schools.com/html/horse.ogg"
+            type="audio/ogg"
+          />
+          Your browser does not support the audio element.
+        </audio>
+      </section>
+
+      <hr />
+
+      <!-- ========== WORK ========== -->
+      <section id="work">
+        <h2>My Work</h2>
+        <p>A selection of projects I've built or contributed to.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Project Portfolio
+            </caption>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Description</th>
+                <th>Technologies</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Weather App</td>
+                <td>Real-time weather dashboard using an external API.</td>
+                <td>HTML, CSS, JavaScript, OpenWeather API</td>
+                <td><a href="#" target="_blank">View →</a></td>
+              </tr>
+              <tr>
+                <td>Task Manager</td>
+                <td>Full-stack to-do application with user authentication.</td>
+                <td>React, Node.js, Express, MongoDB</td>
+                <td><a href="#" target="_blank">View →</a></td>
+              </tr>
+              <tr>
+                <td>E-Commerce Store</td>
+                <td>Online shop with cart, checkout, and admin dashboard.</td>
+                <td>React, Redux, PostgreSQL, Stripe API</td>
+                <td><a href="#" target="_blank">View →</a></td>
+              </tr>
+              <tr>
+                <td>Portfolio Website</td>
+                <td>
+                  This very page — a personal showcase built in pure HTML.
+                </td>
+                <td>HTML5 (semantic)</td>
+                <td><a href="#home">You're here!</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- ========== RESUME ========== -->
+      <section id="resume">
+        <h2>Resume</h2>
+
+        <h3>Work Experience</h3>
+        <ol class="timeline">
+          <li>
+            <strong>Junior Front-End Developer</strong> — TechCorp Inc. (2023 –
+            Present)
+            <ul>
+              <li>
+                Built and maintained 10+ React components used across the
+                product.
+              </li>
+              <li>
+                Improved page load performance by 30% through lazy loading.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Web Development Intern</strong> — StartupXYZ (2022 – 2023)
+            <ul>
+              <li>Developed landing pages in HTML/CSS from Figma designs.</li>
+              <li>Collaborated with the design team on UI/UX improvements.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Freelance Developer</strong> — Self-employed (2021 – 2022)
+            <ul>
+              <li>Delivered 5 client websites on time and within budget.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>Education</h3>
+        <ul>
+          <li>
+            <strong>B.S. Computer Science</strong> — State University, 2021
+          </li>
+          <li>
+            <strong>Full-Stack Bootcamp Certificate</strong> — Marcy Lab School,
+            2020
+          </li>
+        </ul>
+
+        <p>
+          <a href="resume.pdf" download class="btn"
+            >⬇ Download Full Resume (PDF)</a
+          >
+        </p>
+      </section>
+
+      <hr />
+
+      <!-- ========== CONTACT ========== -->
+      <section id="contact">
+        <h2>Contact Me</h2>
+        <p>
+          Have a project in mind? Fill out the form below and I'll get back to
+          you within 24 hours.
+        </p>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Your Information</legend>
+
+            <label for="full-name">Full Name *</label>
+            <input
+              type="text"
+              id="full-name"
+              name="full-name"
+              placeholder="Jane Doe"
+              required
+            />
+
+            <label for="email">Email Address *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="jane@example.com"
+              required
+            />
+
+            <label for="phone">Phone Number (optional)</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+1 555 123 4567"
+            />
+          </fieldset>
+
+          <br />
+
+          <fieldset>
+            <legend>Project Details</legend>
+
+            <label for="subject">Subject *</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="What is this about?"
+              required
+            />
+
+            <label for="project-type">Type of Project</label>
+            <select id="project-type" name="project-type">
+              <option value="">-- Select one --</option>
+              <option value="website">Website</option>
+              <option value="webapp">Web Application</option>
+              <option value="ecommerce">E-Commerce</option>
+              <option value="other">Other</option>
+            </select>
+
+            <label for="budget">Estimated Budget</label>
+            <div class="form-row">
+              <input
+                type="range"
+                id="budget"
+                name="budget"
+                min="500"
+                max="10000"
+                step="500"
+                value="2000"
+              />
+              <span style="color: var(--cream-dim); font-size: 0.8rem"
+                >$500 – $10,000</span
+              >
+            </div>
+
+            <label for="deadline">Deadline</label>
+            <input type="date" id="deadline" name="deadline" />
+
+            <label>How did you hear about me?</label>
+            <div class="checkbox-group">
+              <label
+                ><input type="checkbox" name="source" value="linkedin" />
+                LinkedIn</label
+              >
+              <label
+                ><input type="checkbox" name="source" value="github" />
+                GitHub</label
+              >
+              <label
+                ><input type="checkbox" name="source" value="referral" />
+                Referral</label
+              >
+              <label
+                ><input type="checkbox" name="source" value="other" />
+                Other</label
+              >
+            </div>
+
+            <label>Preferred contact method:</label>
+            <div class="radio-group">
+              <label
+                ><input
+                  type="radio"
+                  name="contact-pref"
+                  value="email"
+                  checked
+                />
+                Email</label
+              >
+              <label
+                ><input type="radio" name="contact-pref" value="phone" />
+                Phone</label
+              >
+            </div>
+
+            <label for="message">Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Tell me about your project..."
+              required
+            ></textarea>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-fill">Send Message</button>
+            <button type="reset" class="btn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <hr />
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <ul>
+        <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+        <li><a href="https://linkedin.com/" target="_blank">LinkedIn</a></li>
+        <li><a href="https://twitter.com/" target="_blank">Twitter</a></li>
+      </ul>
+      <p><small>&copy; 2026 All rights reserved.</small></p>
+    </footer>
+  </body>
+</html>
